@@ -1,3 +1,4 @@
+
 package com.zerodha.zerodha_backend;
 
 import org.springframework.web.bind.annotation.*;
@@ -9,7 +10,12 @@ import com.zerodha.zerodha_backend.repository.UserRepository;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://10.32.71.5:5173")
+
+@CrossOrigin(origins = {
+    "http://10.32.71.5:5173",
+    "https://zerodha-clone-tau-ten.vercel.app"
+})
+
 public class UserController {
 
     private final UserRepository userRepository;
