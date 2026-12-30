@@ -16,7 +16,12 @@ import com.zerodha.zerodha_backend.repository.UserRepository;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://10.32.71.5:5173")
+
+@CrossOrigin(origins = {
+    "http://10.32.71.5:5173",
+    "https://zerodha-clone-tau-ten.vercel.app"
+})
+
 public class LoginController {
 
     private final UserRepository userRepository;
@@ -24,6 +29,7 @@ public class LoginController {
 
     public LoginController(UserRepository userRepository,
                            PasswordEncoder passwordEncoder) {
+
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
